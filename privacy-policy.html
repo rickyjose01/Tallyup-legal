@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — TallyUp</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px 16px; line-height: 1.65; }
+    .wrap { max-width: 780px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 32px; }
+    h1 { margin-top: 0; color: #0f766e; }
+    h2 { margin-top: 26px; font-size: 1.15rem; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .meta { color: #64748b; font-size: 0.9rem; }
+    a { color: #0f766e; }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>TallyUp Privacy Policy</h1>
+    <p class="meta">Last updated: December 2026</p>
+    <p>
+      TallyUp helps small businesses track orders, customer payments, expenses, member balances,
+      product costs, and bills/invoices across their team, both offline and synced online.
+    </p>
+
+    <h2>1. Information We Store</h2>
+    <ul>
+      <li><strong>Google Account &amp; Profile Details:</strong> Your Google account email address, display name, and avatar URL when you sign in.</li>
+      <li><strong>Business &amp; Team Information:</strong> Business name, legal name, contact email, phone number, address, state, optional GSTIN, optional UPI ID, optional logo, and member display names/roles.</li>
+      <li><strong>Customer Records (entered by your business):</strong> Customer names, optional phone numbers, optional GSTIN and state, and order notes needed to fulfill orders, track outstanding balances, and issue bills or GST invoices.</li>
+      <li><strong>Orders, Expenses &amp; Product Recipes:</strong> Items sold, ingredient costs, expense receipts, payment methods, member repayments, recurring expense rules, and issued invoices.</li>
+      <li><strong>Device Push Tokens:</strong> Expo push notification tokens stored per signed-in device so admins receive join request notifications and applicants receive approval/rejection alerts.</li>
+      <li><strong>Optional Crash Reports:</strong> If enabled in Settings, anonymous crash diagnostics via Sentry. Names, emails, phone numbers, monetary amounts, notes, and HTTP request bodies are scrubbed before transmission; users are identified only by a one-way opaque ID. You may turn crash reporting off anytime in Settings.</li>
+    </ul>
+
+    <h2>2. Why We Store This Data</h2>
+    <ul>
+      <li>To authenticate your login and isolate your business workspace via PostgreSQL Row-Level Security (RLS).</li>
+      <li>To sync your orders, customer balances, expenses, and bills across authorized team members and allow offline use on your phone.</li>
+      <li>To generate PDF bills and GST invoices on your device when you choose to share them.</li>
+      <li>To send team join-request push notifications and local reminders configured by you.</li>
+    </ul>
+
+    <h2>3. Data Storage &amp; Retention</h2>
+    <ul>
+      <li><strong>Active Business Records:</strong> Retained while your business workspace remains active.</li>
+      <li><strong>Recently Deleted Items:</strong> Soft-deleted orders, expenses, customers, products, members, and repayments are kept for <strong>30 days</strong> so you can restore mistakes, then permanently purged.</li>
+      <li><strong>Admin Activity Log:</strong> Change audit entries are kept for <strong>12 months</strong>, then automatically deleted.</li>
+      <li><strong>Push Tokens:</strong> Automatically deleted when you log out or delete your account.</li>
+      <li><strong>Deleted Accounts:</strong> Your login, profile, join requests, push tokens, and personal contact details are deleted immediately upon confirmation. Shared business ledger records you previously created stay intact for your business and are displayed as created by <em>Former member</em>.</li>
+      <li><strong>Deleted Businesses:</strong> Scheduled for a <strong>30-day grace period</strong> (during which an admin can cancel), after which all data belonging to that business is permanently erased.</li>
+    </ul>
+
+    <h2>4. Deleting Your Data</h2>
+    <p>
+      You can delete your account or schedule business deletion directly inside the TallyUp app.
+      See our step-by-step <a href="./data-deletion.html">Data Deletion Instructions</a>.
+    </p>
+  </main>
+</body>
+</html>

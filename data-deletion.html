@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Deletion Instructions — TallyUp</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 32px 16px; line-height: 1.65; }
+    .wrap { max-width: 780px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 32px; }
+    h1 { margin-top: 0; color: #0f766e; }
+    h2 { margin-top: 26px; font-size: 1.15rem; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .meta { color: #64748b; font-size: 0.9rem; }
+    a { color: #0f766e; }
+    ol, ul { padding-left: 20px; }
+    li { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>TallyUp Account &amp; Data Deletion</h1>
+    <p class="meta">How to permanently delete your account or business data from TallyUp.</p>
+
+    <h2>Delete Your Account Inside the App</h2>
+    <ol>
+      <li>Open TallyUp and go to the <strong>Settings</strong> tab.</li>
+      <li>Scroll to <strong>Account &amp; Business Deletion</strong> and tap <strong>Delete Account</strong>.</li>
+      <li>
+        If you are the <strong>only admin</strong> of a business that still has other members, promote another member to Admin first before proceeding.
+      </li>
+      <li>
+        If you are the <strong>only person</strong> in a business, choose whether to schedule that business for permanent deletion (30-day grace period) or cancel.
+      </li>
+      <li>Sign in with Google again when prompted to verify your identity, type <code>DELETE</code>, and confirm.</li>
+    </ol>
+
+    <h2>What Happens When You Delete Your Account</h2>
+    <ul>
+      <li>Your login credentials (<code>auth.users</code>), profile (name, email, avatar), pending/past join requests, push notification tokens, and member contact details are permanently removed.</li>
+      <li>Shared orders, expenses, customer records, and invoices belonging to remaining team businesses stay preserved for accounting continuity, attributed to <strong>Former member</strong>.</li>
+      <li>All cached local SQLite data on your device is wiped immediately.</li>
+    </ul>
+
+    <h2>Delete an Entire Business (30-Day Grace Period)</h2>
+    <ol>
+      <li>Open <strong>Settings &rarr; Account &amp; Business Deletion</strong> as a business Admin.</li>
+      <li>Tap <strong>Schedule Business Deletion</strong> and confirm.</li>
+      <li>
+        The business enters a <strong>30-day grace period</strong> during which any Admin can tap
+        <strong>Cancel Business Deletion</strong> to restore normal status.
+      </li>
+      <li>After 30 days, our automated cleanup permanently deletes the business and all associated orders, customers, expenses, products, ingredients, invoices, repayments, and logs.</li>
+    </ol>
+
+    <p class="meta">
+      Also see the <a href="./privacy-policy.html">TallyUp Privacy Policy</a>.
+    </p>
+  </main>
+</body>
+</html>
