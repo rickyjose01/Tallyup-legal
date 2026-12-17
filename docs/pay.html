@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex" />
+  <title>Pay by UPI</title>
+  <!--
+    The link in a TallyUp payment reminder on WhatsApp opens this page, because WhatsApp doesn't make
+    upi:// links tappable. The page only hands the payment to the customer's UPI app: it has nothing
+    to do with the money, and it sends nothing anywhere. The link carries the same details as the
+    UPI QR code on a bill: pa (UPI ID), pn (name), am (amount), cu (INR) and tn (note).
+  -->
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; background: #f8fafc; margin: 0; padding: 24px 16px; line-height: 1.5; }
+    .wrap { max-width: 440px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; }
+    h1 { margin: 0 0 4px; font-size: 1.1rem; color: #0f766e; }
+    .amount { font-size: 2.2rem; font-weight: 700; margin: 8px 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .to { margin: 2px 0 16px; font-size: 1.05rem; overflow-wrap: anywhere; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #e2e8f0; }
+    .row span { overflow-wrap: anywhere; }
+    .muted { color: #64748b; font-size: 0.9rem; }
+    button, .pay { font: inherit; border-radius: 10px; min-height: 48px; cursor: pointer; }
+    button { background: #ffffff; color: #0f766e; border: 1px solid #0f766e; padding: 8px 16px; font-weight: 600; flex: none; }
+    .pay { display: flex; align-items: center; justify-content: center; margin: 16px 0 8px; background: #0f766e; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 1.05rem; }
+    .problem { color: #b91c1c; font-weight: 600; }
+    footer { max-width: 440px; margin: 16px auto 0; text-align: center; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Pay by UPI</h1>
+    <noscript><p>Turn on JavaScript to see this payment, or pay to the UPI ID in your message.</p></noscript>
+    <div id="payment" hidden>
+      <p class="amount" id="amount"></p>
+      <p class="to" id="to"></p>
+      <div class="row">
+        <span>UPI ID: <strong id="upi-id"></strong></span>
+        <button type="button" id="copy">Copy</button>
+      </div>
+      <p class="muted" id="note" hidden></p>
+      <a class="pay" id="pay" href="#">Pay with a UPI app</a>
+      <p class="muted">Opens Google Pay, PhonePe, Paytm or your bank's UPI app. Before you pay, check that it shows the name you expect.</p>
+      <p class="muted" id="enter-amount" hidden>Enter the amount in your UPI app.</p>
+    </div>
+    <p class="problem" id="problem" hidden>This payment link is not complete. Ask the business for their UPI ID.</p>
+  </main>
+  <footer class="muted">This page only opens your UPI app. It never sees your money or your bank details. Made by TallyUp, a bookkeeping app for small businesses.</footer>
+  <script>
+    // Shows the payment in the link. Tests call it with other links.
+    function show(params) {
+      var upiId = (params.get('pa') || '').trim();
+      var name = (params.get('pn') || '').trim().slice(0, 100);
+      var amount = (params.get('am') || '').trim();
+      var currency = (params.get('cu') || 'INR').trim().toUpperCase();
+      var note = (params.get('tn') || '').trim().slice(0, 60);
+      var validId = /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,64}$/.test(upiId);
+      var validAmount = amount === '' || (/^\d{1,9}(\.\d{1,2})?$/.test(amount) && Number(amount) > 0);
+      var ok = validId && validAmount && currency === 'INR';
+      document.getElementById('payment').hidden = !ok;
+      document.getElementById('problem').hidden = ok;
+      if (!ok) return;
+
+      document.getElementById('amount').textContent = amount
+        ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(Number(amount))
+        : 'Any amount';
+      document.getElementById('enter-amount').hidden = amount !== '';
+      document.getElementById('to').textContent = 'to ' + (name || upiId);
+      document.getElementById('upi-id').textContent = upiId;
+      document.getElementById('note').hidden = note === '';
+      document.getElementById('note').textContent = note ? 'For: ' + note : '';
+
+      var parts = ['pa=' + encodeURIComponent(upiId)];
+      if (name) parts.push('pn=' + encodeURIComponent(name));
+      if (amount) parts.push('am=' + amount);
+      parts.push('cu=INR');
+      if (note) parts.push('tn=' + encodeURIComponent(note));
+      document.getElementById('pay').setAttribute('href', 'upi://pay?' + parts.join('&'));
+
+      document.getElementById('copy').onclick = function () {
+        var button = this;
+        var done = function () { button.textContent = 'Copied'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(upiId).then(done, function () { window.prompt('Copy the UPI ID', upiId); });
+        } else {
+          window.prompt('Copy the UPI ID', upiId);
+        }
+      };
+    }
+    show(new URLSearchParams(window.location.search));
+  </script>
+</body>
+</html>
