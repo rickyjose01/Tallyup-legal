@@ -20,6 +20,14 @@
     <h1>TallyUp Account &amp; Data Deletion</h1>
     <p class="meta">How to permanently delete your account or business data from TallyUp.</p>
 
+    <h2>If You Pay for TallyUp Pro, Cancel It First</h2>
+    <p>
+      Deleting your account does <strong>not</strong> cancel your Pro subscription: Google Play keeps charging
+      until you cancel. Cancel it in TallyUp (<strong>Settings &rarr; Plan &rarr; TallyUp Pro &rarr; Manage or cancel
+      in Google Play</strong>) or in the Google Play Store app (<strong>Payments &amp; subscriptions &rarr;
+      Subscriptions</strong>).
+    </p>
+
     <h2>Delete Your Account Inside the App</h2>
     <ol>
       <li>Open TallyUp and go to the <strong>Settings</strong> tab.</li>
@@ -38,15 +46,26 @@
       <li>Your login credentials (<code>auth.users</code>), profile (name, email, avatar), pending/past join requests, push notification tokens, and member contact details are permanently removed.</li>
       <li>Shared orders, expenses, customer records, and invoices belonging to remaining team businesses stay preserved for accounting continuity, attributed to <strong>Former member</strong>.</li>
       <li>All cached local SQLite data on your device is wiped immediately.</li>
+      <li>Free businesses, which are kept only on your phone, are erased with it. Nothing of them is on our servers. Backup files you saved stay where you put them, for you to delete.</li>
+      <li>Businesses you paid Pro for keep Pro until the end of the period already paid, no longer linked to you.</li>
+      <li>Google Play and RevenueCat (which checks purchases for us) keep their own records of your purchases under their privacy policies. RevenueCat knows you only by a random TallyUp account ID.</li>
     </ul>
 
-    <h2>Delete an Entire Business (30-Day Grace Period)</h2>
+    <h2>Delete a Free Business</h2>
+    <p>
+      A business on the Free plan is kept only on your phone. Open <strong>Settings &rarr; Account &amp; Deletion</strong>,
+      tap <strong>Delete Business</strong> and confirm. It is erased from your phone at once, and nothing of it is on our
+      servers. A backup file you saved from Settings stays where you put it: delete it there too if you want no copy left.
+    </p>
+
+    <h2>Delete a Pro Business (30-Day Grace Period)</h2>
+    <p>A business on Pro has its records on our servers.</p>
     <ol>
-      <li>Open <strong>Settings &rarr; Account &amp; Business Deletion</strong> as a business Admin.</li>
-      <li>Tap <strong>Schedule Business Deletion</strong> and confirm.</li>
+      <li>Open <strong>Settings &rarr; Account &amp; Deletion</strong> as a business Admin.</li>
+      <li>Tap <strong>Delete Business</strong>, then <strong>Schedule 30-Day Deletion</strong>.</li>
       <li>
         The business enters a <strong>30-day grace period</strong> during which any Admin can tap
-        <strong>Cancel Business Deletion</strong> to restore normal status.
+        <strong>Cancel Scheduled Business Deletion</strong> to restore normal status.
       </li>
       <li>After 30 days, our automated cleanup permanently deletes the business and all associated orders, customers, expenses, products, ingredients, invoices, repayments, and logs.</li>
     </ol>

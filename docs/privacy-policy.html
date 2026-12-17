@@ -23,13 +23,23 @@
       TallyUp helps small businesses track orders, customer payments, expenses, member balances,
       product costs, and bills/invoices across their team, both offline and synced online.
     </p>
+    <p>
+      On the <strong>Free plan</strong>, your business records stay only on your phone: they are not sent to our
+      servers. With <strong>TallyUp Pro</strong>, they are stored on our servers so they are kept safe and shared
+      with your team.
+    </p>
+    <p>
+      We do not sell your data or your customers' data, the app shows no ads, and it offers no loans.
+    </p>
 
     <h2>1. Information We Store</h2>
     <ul>
       <li><strong>Google Account &amp; Profile Details:</strong> Your Google account email address, display name, and avatar URL when you sign in.</li>
       <li><strong>Business &amp; Team Information:</strong> Business name, legal name, contact email, phone number, address, state, optional GSTIN, optional UPI ID, optional logo, and member display names/roles.</li>
-      <li><strong>Customer Records (entered by your business):</strong> Customer names, optional phone numbers, optional GSTIN and state, and order notes needed to fulfill orders, track outstanding balances, and issue bills or GST invoices.</li>
+      <li><strong>Customer Records (entered by your business):</strong> Customer names, optional phone numbers, optional GSTIN and state, order notes, and whether an order was for a birthday or an anniversary if you mark it, needed to fulfill orders, track outstanding balances, and issue bills or GST invoices.</li>
+      <li><strong>Order Messages You Paste:</strong> When you tap Paste WhatsApp Message on a new order, TallyUp reads the text you copied, on your phone only, to fill in the order. The message is kept in the order's notes. The app reads what you copied only when you tap that button.</li>
       <li><strong>Orders, Expenses &amp; Product Recipes:</strong> Items sold, ingredient costs, expense receipts, payment methods, member repayments, recurring expense rules, and issued invoices.</li>
+      <li><strong>Pro Subscription:</strong> If an admin buys TallyUp Pro, we store which businesses have Pro, who bought it (as your TallyUp account ID), the plan, and when it renews or ends. Payment is made through Google Play Billing: we never see your card, UPI or bank details.</li>
       <li><strong>Device Push Tokens:</strong> Expo push notification tokens stored per signed-in device so admins receive join request notifications and applicants receive approval/rejection alerts.</li>
       <li><strong>Optional Crash Reports:</strong> If enabled in Settings, anonymous crash diagnostics via Sentry. Names, emails, phone numbers, monetary amounts, notes, and HTTP request bodies are scrubbed before transmission; users are identified only by a one-way opaque ID. You may turn crash reporting off anytime in Settings.</li>
     </ul>
@@ -39,12 +49,26 @@
       <li>To authenticate your login and isolate your business workspace via PostgreSQL Row-Level Security (RLS).</li>
       <li>To sync your orders, customer balances, expenses, and bills across authorized team members and allow offline use on your phone.</li>
       <li>To generate PDF bills and GST invoices on your device when you choose to share them.</li>
-      <li>To send team join-request push notifications and local reminders configured by you.</li>
+      <li>To send team join-request push notifications and local reminders configured by you, including a reminder a week before a birthday or anniversary a customer ordered for last year.</li>
+      <li>To check a Pro purchase with Google Play and keep Pro on the businesses it was bought for.</li>
     </ul>
 
-    <h2>3. Data Storage &amp; Retention</h2>
+    <h2>3. Services That Handle Your Data for Us</h2>
+    <ul>
+      <li><strong>Supabase:</strong> stores the records of Pro businesses and handles sign-in.</li>
+      <li><strong>Google Play Billing:</strong> takes payment for Pro and handles renewals, cancellations and refunds (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>).</li>
+      <li><strong>RevenueCat:</strong> checks Pro purchases for us. It receives your TallyUp account ID (a random ID, not your name or email), your purchase records from Google Play, and basic app and device details such as the app version (<a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a>).</li>
+      <li><strong>Sentry:</strong> receives crash reports only if you turn them on, as described above.</li>
+      <li><strong>Payment page:</strong> a payment reminder for a business with a UPI ID includes a link to TallyUp's payment page. The link carries the business's UPI ID and name and the amount due; the page shows them to your customer and opens their UPI app. It is a plain web page on the same site as this policy: it keeps nothing and sends nothing to us, though the site's host keeps ordinary visit logs.</li>
+    </ul>
+
+    <h2>4. Data Storage &amp; Retention</h2>
     <ul>
       <li><strong>Active Business Records:</strong> Retained while your business workspace remains active.</li>
+      <li><strong>Free Businesses:</strong> Kept only on your phone. Logging out keeps them on the phone for your next login; deleting your account or uninstalling TallyUp erases them.</li>
+      <li><strong>Backup Files:</strong> An admin of a Free business can save it to a backup file from Settings, and restore it on another phone signed in with the same Google account. The file holds all of that business's records, including customer details. You choose where it goes, such as Google Drive or your email: TallyUp never receives it. Keep it private, and delete copies you no longer need.</li>
+      <li><strong>When Pro Ends:</strong> Nothing is deleted. The business records stay on our servers and can still be read; new changes stay on your phones until Pro is renewed.</li>
+      <li><strong>Pro Records:</strong> Kept while the business exists. Google Play and RevenueCat keep their own purchase records under their privacy policies.</li>
       <li><strong>Recently Deleted Items:</strong> Soft-deleted orders, expenses, customers, products, members, and repayments are kept for <strong>30 days</strong> so you can restore mistakes, then permanently purged.</li>
       <li><strong>Admin Activity Log:</strong> Change audit entries are kept for <strong>12 months</strong>, then automatically deleted.</li>
       <li><strong>Push Tokens:</strong> Automatically deleted when you log out or delete your account.</li>
@@ -52,7 +76,7 @@
       <li><strong>Deleted Businesses:</strong> Scheduled for a <strong>30-day grace period</strong> (during which an admin can cancel), after which all data belonging to that business is permanently erased.</li>
     </ul>
 
-    <h2>4. Deleting Your Data</h2>
+    <h2>5. Deleting Your Data</h2>
     <p>
       You can delete your account or schedule business deletion directly inside the TallyUp app.
       See our step-by-step <a href="./data-deletion.html">Data Deletion Instructions</a>.
