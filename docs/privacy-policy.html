@@ -24,6 +24,10 @@
       product costs, and bills/invoices across their team, both offline and synced online.
     </p>
     <p>
+      TallyUp is run by Joseph Jose, India. For questions about your data, write to
+      <a href="mailto:tallyuplabs@gmail.com">tallyuplabs@gmail.com</a>.
+    </p>
+    <p>
       On the <strong>Free plan</strong>, your business records stay only on your phone: they are not sent to our
       servers. With <strong>TallyUp Pro</strong>, they are stored on our servers so they are kept safe and shared
       with your team.
@@ -37,11 +41,11 @@
       <li><strong>Google Account &amp; Profile Details:</strong> Your Google account email address, display name, and avatar URL when you sign in.</li>
       <li><strong>Business &amp; Team Information:</strong> Business name, legal name, contact email, phone number, address, state, optional GSTIN, optional UPI ID, optional logo, and member display names/roles.</li>
       <li><strong>Customer Records (entered by your business):</strong> Customer names, optional phone numbers, optional GSTIN and state, order notes, and whether an order was for a birthday or an anniversary if you mark it, needed to fulfill orders, track outstanding balances, and issue bills or GST invoices.</li>
-      <li><strong>Order Messages You Paste:</strong> When you tap Paste WhatsApp Message on a new order, TallyUp reads the text you copied, on your phone only, to fill in the order. The message is kept in the order's notes. The app reads what you copied only when you tap that button.</li>
+      <li><strong>Order Messages You Paste:</strong> When you tap Paste from WhatsApp on a new order, TallyUp reads the text you copied, on your phone only, to fill in the order. The message is kept in the order's notes. The app reads what you copied only when you tap that button.</li>
       <li><strong>Orders, Expenses &amp; Product Recipes:</strong> Items sold, ingredient costs, expense receipts, payment methods, member repayments, recurring expense rules, and issued invoices.</li>
       <li><strong>Pro Subscription:</strong> If an admin buys TallyUp Pro, we store which businesses have Pro, who bought it (as your TallyUp account ID), the plan, and when it renews or ends. Payment is made through Google Play Billing: we never see your card, UPI or bank details.</li>
       <li><strong>Device Push Tokens:</strong> Expo push notification tokens stored per signed-in device so admins receive join request notifications and applicants receive approval/rejection alerts.</li>
-      <li><strong>Optional Crash Reports:</strong> If enabled in Settings, anonymous crash diagnostics via Sentry. Names, emails, phone numbers, monetary amounts, notes, and HTTP request bodies are scrubbed before transmission; users are identified only by a one-way opaque ID. You may turn crash reporting off anytime in Settings.</li>
+      <li><strong>Optional Crash Reports:</strong> Unless you turn them off in Settings, anonymous crash diagnostics via Sentry, and for some uses of the app, how long screens and requests take. Names, emails, phone numbers, monetary amounts, notes, and HTTP request bodies are scrubbed before transmission; users are identified only by a one-way opaque ID. You may turn crash reporting off anytime in Settings.</li>
     </ul>
 
     <h2>2. Why We Store This Data</h2>
@@ -58,9 +62,14 @@
       <li><strong>Supabase:</strong> stores the records of Pro businesses and handles sign-in.</li>
       <li><strong>Google Play Billing:</strong> takes payment for Pro and handles renewals, cancellations and refunds (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>).</li>
       <li><strong>RevenueCat:</strong> checks Pro purchases for us. It receives your TallyUp account ID (a random ID, not your name or email), your purchase records from Google Play, and basic app and device details such as the app version (<a href="https://www.revenuecat.com/privacy">RevenueCat Privacy Policy</a>).</li>
-      <li><strong>Sentry:</strong> receives crash reports only if you turn them on, as described above.</li>
-      <li><strong>Payment page:</strong> a payment reminder for a business with a UPI ID includes a link to TallyUp's payment page. The link carries the business's UPI ID and name and the amount due; the page shows them to your customer and opens their UPI app. It is a plain web page on the same site as this policy: it keeps nothing and sends nothing to us, though the site's host keeps ordinary visit logs.</li>
+      <li><strong>Google Sign-In:</strong> confirms who you are when you log in.</li>
+      <li><strong>Expo:</strong> delivers notifications to your phone, using its push token, and app updates.</li>
+      <li><strong>Sentry:</strong> receives crash reports and timings unless you turn them off, as described above.</li>
     </ul>
+    <p>
+      Records of Pro businesses are stored in Tokyo, Japan. The other services may handle data in other countries,
+      including the United States. Data is encrypted while it is sent.
+    </p>
 
     <h2>4. Data Storage &amp; Retention</h2>
     <ul>
@@ -81,6 +90,20 @@
       You can delete your account or schedule business deletion directly inside the TallyUp app.
       See our step-by-step <a href="./data-deletion.html">Data Deletion Instructions</a>.
     </p>
+
+    <h2>6. Your Choices and Rights</h2>
+    <ul>
+      <li>You can see and correct your records in the app, and admins of a Pro business can export them.</li>
+      <li>You can turn crash reports off in Settings, and notifications off in your phone's settings.</li>
+      <li>You can ask us what we hold about you, or ask us to correct or erase it. See <a href="./contact.html">Contact &amp; Complaints</a>.</li>
+      <li>If a business keeps your details in TallyUp as its customer, please ask that business first: it decides what it keeps.</li>
+    </ul>
+
+    <h2>7. Children</h2>
+    <p>TallyUp is for people aged 18 or older. We do not knowingly keep accounts of children.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>We change the date at the top when this policy changes, and tell you in the app before a change that matters to you.</p>
   </main>
 </body>
 </html>
